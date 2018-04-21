@@ -1,5 +1,5 @@
 Welcome to the Pitt ACT Wiki!
-
+===
 ## Steps for new students
 ### Apply for a Feynman account (if work on TOD analysis)
 Request through Fernando. Default password for the Feynman account is `tmp123`. Login to your account by
@@ -57,11 +57,15 @@ With these alias, you will then be able to login to morfeo by typing `morfeo` in
 ### List of things that you should know or read about before starting your projects
 1. git & github (register an account if you don't have any)
     - commit codes, push / pull from remote repositories
+    - branch, clone
     - create repositories on github
     - know how to write docs in markdown language
 
 2. python (2.7)
-    - basic python language, 
+    - basic python language
+    - basic oop (object oriented programming) in python
+        - define class, methods
+        - inheritance
     - know how to install packages with anaconda & pip
     - basic numpy (array) operations
     - basic plotting from matplotlib
@@ -71,10 +75,11 @@ With these alias, you will then be able to login to morfeo by typing `morfeo` in
     - basic file operations, ssh, etc.
  
 4. moby2 
-    - know how to retrieve data using moby2 
+    - know how to retrieve data using moby2
+    - know how to manipulate cuts 
     - follow Fernando's tutorials:
-      - [[Tutorial 1|http://www.pitt.edu/~yig20/moby2_tutorial_1.pdf]]
-      - [[Tutorial 2|http://www.pitt.edu/~yig20/moby2_tutorial_2.pdf]]
+      - [tutorial 1](http://www.pitt.edu/~yig20/moby2_tutorial_1.pdf)
+      - [tutorial 2](http://www.pitt.edu/~yig20/moby2_tutorial_2.pdf)
 
 5. command line text editor
     - pick a good command line editor and be familiar with it 
