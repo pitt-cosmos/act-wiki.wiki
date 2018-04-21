@@ -2,9 +2,9 @@ Welcome to the Pitt ACT Wiki!
 
 ## Steps for new students
 ### Apply for a Feynman account (if work on TOD analysis)
-Request through Fernando. Default password for the feynman account is `tmp123`. Login to your account by
+Request through Fernando. Default password for the Feynman account is `tmp123`. Login to your account by
 ```
-ssh YOUR_USER_ID@feynman.princeton.edu -XY"
+ssh -XY YOUR_USER_ID@feynman.princeton.edu"
 ```
 Remember to replace `YOUR_USER_ID` with your user id provided in the confirmation email. For easiler navigation in the future, add the following alias in your local pc's `.bashrc` (for linux) or `.bash_profile` (for mac) or equivalent file for your os. 
 ```
@@ -72,7 +72,9 @@ With these alias, you will then be able to login to morfeo by typing `morfeo` in
  
 4. moby2 
     - know how to retrieve data using moby2 
-    - follow Fernando's tutorials 
+    - follow Fernando's tutorials:
+      - [[Tutorial 1|http://www.pitt.edu/~yig20/moby2_tutorial_1.pdf]]
+      - [[Tutorial 2|http://www.pitt.edu/~yig20/moby2_tutorial_2.pdf]]
 
 5. command line text editor
     - pick a good command line editor and be familiar with it 
