@@ -27,19 +27,30 @@ passwd
 ```
 /mnt/act3/users/
 ```
-3. Add the following lines in your `.bashrc`
+3. Initialize `.moby2`. 
+```
+cp /mnt/act3/users/mhasse/shared/dot_moby2_feynman $HOME/.moby2
+```
+For more information please refer to the instructions [here].(http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman)
+For username and password to access this page please ask Fernando. 
+
+4. Add the following lines in your `~/.bashrc`
 ```
 unset FLAGS 
 unset U
 module load python
 source /mnt/act3/users/mhasse/shared/moby2_env.bash
 ```
-4. Add `.moby2` dependencies. 
+Then refresh your settings by
 ```
-cp /mnt/act3/users/mhasse/shared/dot_moby2_feynman $HOME/.moby2
+source ~/.bashrc
 ```
-For more information please refer to the instructions [here](http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman)
-For username and password to access this page please ask Fernando. 
+
+Then you should be all set to go. To test if `moby2` is working, run 
+```
+python -c "import moby2" 
+```
+If you don't see any error it means you are all set to go.  
 
 ### Apply for Morfeo & Hermes accounts (if work on cut pipelines)
 Request through Fernando -> Loic / Rolando. After obtaining access rights, login to morfeo via the following
