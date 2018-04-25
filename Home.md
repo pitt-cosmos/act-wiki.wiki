@@ -35,8 +35,10 @@ module load python
 source /mnt/act3/users/mhasse/shared/moby2_env.bash
 ```
 4. Add `.moby2` dependencies. 
-
-Please refer to the instruction [here](http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman)
+```
+cp /mnt/act3/users/mhasse/shared/dot_moby2_feynman $HOME/.moby2
+```
+For more information please refer to the instructions [here](http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman)
 For username and password to access this page please ask Fernando. 
 
 ### Apply for Morfeo & Hermes accounts (if work on cut pipelines)
