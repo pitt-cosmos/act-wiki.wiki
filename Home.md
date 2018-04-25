@@ -31,8 +31,7 @@ passwd
 ```
 cp /mnt/act3/users/mhasse/shared/dot_moby2_feynman $HOME/.moby2
 ```
-For more information please refer to the instructions [here].(http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman)
-For username and password to access this page please ask Fernando. 
+For more information please refer to the instructions [here](http://physics.princeton.edu/actdata/users/mhasse/moby2/installation.html#installation-on-feynman). For the username and password to access this page please ask Fernando. 
 
 4. Add the following lines in your `~/.bashrc`
 ```
@@ -50,7 +49,7 @@ Then you should be all set to go. To test if `moby2` is working, run
 ```
 python -c "import moby2" 
 ```
-If you don't see any error it means you are all set to go.  
+If you don't see any errors it means `moby2` is running properly and you are all set to go.  
 
 ### Apply for Morfeo & Hermes accounts (if work on cut pipelines)
 Request through Fernando -> Loic / Rolando. After obtaining access rights, login to morfeo via the following
