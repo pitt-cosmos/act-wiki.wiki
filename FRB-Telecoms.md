@@ -1,4 +1,3 @@
-# FRB Telecoms
 This page is to keep track of all the telecoms and slides. 
 
 ### Apr 26
