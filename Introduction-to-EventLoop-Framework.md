@@ -111,4 +111,40 @@ start = 0
 end = 10
 loop.run(start, end)
 ```
+This can be used for testing purpose, but in production, we often want to run the pipeline over say ~10,000 TODs. Next, I will show you how to run over a large number of datasets by submitting jobs to the computing grid.
 
+## Slurm
+Slurm is the underlying layer that distributes the job to multiple nodes. It has its own syntax and requirements, and one can always google around to learn how to use it. Here I will only show you how to use Slurm with the EventLoop framework. In our framework, there is a built-in support to Slurm. To make a script runnable by slurm, simply modify `start` and `end` to be parameters parsed in command line. Without slurm,
+```python
+# Without slurm
+start = 0
+end = 10
+loop.run(start, end)
+```
+With slurm
+```python
+# With slurm
+import sys
+
+start = int(sys.argv[1])  # get 1st command-line argument
+end = int(sys.args[2])    # get 2nd command-line argument
+loop.run(start, end)
+```
+This is all that needs to be changed. To submit the script via slurm, use a utility script called `slurm_submit.py` at the project root directory. Here is a description of the options in the script,
+```
+usage: slurm_submit.py [-h] --script SCRIPT --name NAME --nworker NWORKER
+                            --start START --end END
+
+optional arguments:
+  -h, --help         show this help message and exit
+  --script SCRIPT    name of script
+  --name NAME        name of the job on SLURM
+  --nworker NWORKER  number of workers
+  --start START      starting index
+  --end END          ending index
+```
+For example to submit a script called `compile_cuts.py` to the grid to run over 10000 TODs, simply call
+```
+python slurm_submit.py --script="compile_cuts.py" --name="compile_cuts" --nworker=100 --start=0 --end=10000
+```
+This will split the job to 100 workers each working on 100 TODs, which is much more managable now. 
