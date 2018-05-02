@@ -18,7 +18,6 @@ Specify your file location as:
 ```
 Let the installer run and type: `yes`
 
-Open a new terminal to start using miniconda
 ## Installing Juypter Notebook
 In new terminal window type: 
 ```
