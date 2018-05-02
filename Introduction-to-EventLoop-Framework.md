@@ -95,20 +95,24 @@ from eventloop.base import EventLoop
 # Create an event loop
 loop = EventLoop()
 ```
-This creates an event loop, and we need to specify where it should look for the data sets. We will use a utility class called `SampleHandler`. 
+This creates an event loop, and we need to specify the list of datasets that it should loop through. Use the built-in method `add_tod_list`,
 ```python
 from eventloop.base import EventLoop, SampleHandler
 
 # Create an event loop
 loop = EventLoop()
 
-# Load coincident signals in folder outputs/coincident_signals/
-sh = SampleHandler(input_dir="outputs/coincident_signals/")
-
-# Add the sample handler to our pipeline
-loop.add_handler(sh)
+# Add the list of underlying TODs to loop through
+loop.add_tod_list("data/s16_pa3_list.txt")
 ```
-This gives our pipeline an access to the data store. From here, to add the `PixelFilter` routine that we wrote just now, simply write
+What this is doing is to give you access to the list of TODs, but the data is not loaded yet. This is to provide flexibility to handle all kinds of analysis. For this case, we want to study a preprocessed dataset containing all coincident signals located at `outputs/coincident_signals/`. To do that we will use a built-in routine called `DataLoader`
+
+```python
+from eventloop.base import DataLoader
+
+loop.add_routine(DataLoader(input_dir="outputs/coincident_signals/"))
+```
+This routine by default will load the data stored in the folder specified one by one and store the loaded data in the shared data store under a key called `data`. The routines after it should be able to access the loaded data under this key `data`. To add the `PixelFilter` routine that we wrote just now, simply write
 ```python
 loop.add_routine(PixelFilter())
 ```
@@ -118,18 +122,18 @@ start = 0
 end = 10
 loop.run(start, end)
 ```
-This will run the first 10 datasets in the folder specified in the `SampleHandler`. The final codes look like
+This will run the first 10 datasets in the folder specified. The final codes look like
 ```python
-from eventloop.base import EventLoop, SampleHandler
+from eventloop.base import EventLoop, DataLoader
 
 # Create an event loop
 loop = EventLoop()
 
-# Load coincident signals in folder outputs/coincident_signals/
-sh = SampleHandler(input_dir="outputs/coincident_signals/")
+# Add the list of underlying TODs to loop through
+loop.add_tod_list("data/s16_pa3_list.txt")
 
-# Add the sample handler to our pipeline
-loop.add_handler(sh)
+# Load coincident signals in folder outputs/coincident_signals/
+loop.add_routine(DataLoader(input_dir="outputs/coincident_signals/"))
 
 # Add PixelFilter Routine
 loop.add_routine(PixelFilter())
