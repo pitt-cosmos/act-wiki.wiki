@@ -16,8 +16,7 @@ Specify your file location as:
 ```
  /mnt/act3/users/<your_username>/miniconda2
 ```
-Let the installer run and type: ```
-yes```
+Let the installer run and type: `yes`
 
 Open a new terminal to start using miniconda
 ## Installing Juypter Notebook
@@ -37,7 +36,6 @@ Copy the following 3 files from Yilun’s anaconda at:
 cd /mnt/act3/users/yilun/anaconda2 
 ```
 ```
-
 bin/moby2 
 lib/python2.7/site-packages/moby2-0.1-py2.7.egg-info 
 lib/python2.7/site-packages/moby2
@@ -45,7 +43,6 @@ lib/python2.7/site-packages/moby2
 #### (Make sure to copy to the same places in your own driectory )
 In your /.bashrc, comment:
 ```
-
 #unset FLAGS 
 #unset U 
 #module load python 
@@ -54,18 +51,17 @@ In your /.bashrc, comment:
 
 ### Add the following lines: 
 ```
-
 export MOBY2_PREFIX=/mnt/act3/users/mhasse/shared/build 
 export PATH=$MOBY2_PREFIX/bin:${PATH} 
-export LD_LIBRARY_PATH=LD_LIBRARY_PATH:$MOBY2_PREFIX/lib 4. 
+export LD_LIBRARY_PATH=LD_LIBRARY_PATH:$MOBY2_PREFIX/lib
 ```
-Refresh the setting by source ~/.bashrc
+4. Refresh the setting by source ~/.bashrc
 
 Use the conda command to install numpy, scipy, matplotlib
 	
 Installing my MySQLdb is more difficult. Write:
 ```
-pip install mysqlclient 
+pip install mysqlclient
 ```
 
 Now that these are all installed, check that you are able to import moby2 by writing
