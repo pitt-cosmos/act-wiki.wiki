@@ -19,7 +19,7 @@ Specify your file location as:
 Let the installer run and type: `yes`
 
 ## Installing Juypter Notebook
-In new terminal window type: 
+In new terminal window log into your Feynman account directory and type: 
 ```
 conda install jupyter notebook 
 ```
