@@ -34,6 +34,34 @@ cosig = self.get_context().get_store().get("data")
 ```
 The first `self.get_context()` is a method of a routine to gain an access to the pipeline (`EventLoop`). This is particularly important since the pipeline has a shared data store. `self.get_context().get_store()` retrieves this shared data store. Since it can be accessed by all routines. it is a way to pass processed data down the pipeline, like a factory. `get("data")` simply retrieve the data stored under a key named `data`, which by convention stores the coincident signals. This line, seemingly complicated, retrieves the concident signals associated with the particular TOD that's being looked at. 
 
+***
+**Update on May 2:** There is now a short-cut to retrieve the shared data store which is equivalent
+```python
+# Before
+cosig = self.get_context().get_store().get("data")
+# After
+cosig = self.get_store()
+```
+Similarly, `get_id()` and `get_name()` also get short cut like
+```python
+# To get tod_id
+# Before
+self.get_context().get_id()
+
+# After
+self.get_id()
+```
+and
+```python
+# To get tod_name
+# Before
+self.get_context().get_name()
+
+# After 
+self.get_name()
+```
+***
+
 Next we can do some filtering on the data, suppose we have a filter function written `filter_by_pixels()`,
 ```python
 def execute(self):
