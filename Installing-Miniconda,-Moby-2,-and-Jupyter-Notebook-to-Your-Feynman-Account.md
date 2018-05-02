@@ -8,7 +8,7 @@ Let the installer run fully and then write:
 ```python
 bash Miniconda2-latest-Linux-x86_64.sh 
 ```
-Type: ```
+Hit: ```
  ENTER```
 
 Go through License Agreement and accept license terms 
