@@ -60,16 +60,17 @@ export LD_LIBRARY_PATH=LD_LIBRARY_PATH:$MOBY2_PREFIX/lib
 ```
 4. Refresh the setting by source ~/.bashrc
 
-### Use the conda command to install numpy, scipy, matplotlib, and ephem
+### Use the conda command to install numpy, scipy, matplotlib, ephem and mysql.
 
 ```
 conda install numpy
 conda install scipy
 conda install matplotlib
 conda install ephem
+conda install mysql
 ```
 	
-### To install MySQLdb use a pip command. Write:
+### Note: MySQL is sometimes difficult to install and mysqlclient can work instead. To install MySQLdb use a pip command. Write:
 ```
 pip install mysqlclient
 ```
