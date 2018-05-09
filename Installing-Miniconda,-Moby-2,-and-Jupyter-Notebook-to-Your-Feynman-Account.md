@@ -84,7 +84,7 @@ To set a password for your account write:
 jupyter notebook password
 ```
 Create and verify the password you wish to use with your Jupyter Notebook.
-# Now you will be able to access Feynman in Jupyter Notebook
+### Now you will be able to access Feynman in Jupyter Notebook
 ## In your LOCAL terminal write:
 ``` 
 ssh -N -f -L localhost:8888:localhost:8888 <your_username>@feynman.princeton.edu
