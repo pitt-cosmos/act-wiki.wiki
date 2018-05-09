@@ -68,7 +68,7 @@ conda install scipy
 conda install matplotlib
 ```
 	
-### Installing my MySQLdb is more difficult. Write:
+### To install MySQLdb use a pip command. Write:
 ```
 pip install mysqlclient
 ```
