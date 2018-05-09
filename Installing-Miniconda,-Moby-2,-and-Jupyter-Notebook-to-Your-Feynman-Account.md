@@ -43,7 +43,7 @@ lib/python2.7/site-packages/pyfits-3.4-py2.7-linux-x86_64.egg-info
 ```
 
 ##### Use cp -r to copy the pyfits files 
-####(Make sure to copy all files to the same places in your own directory )
+#### (Make sure to copy all files to the same places in your own directory )
 In your /.bashrc, comment:
 ```
 #unset FLAGS 
