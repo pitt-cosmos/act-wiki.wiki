@@ -38,6 +38,8 @@ cd /mnt/act3/users/yilun/anaconda2
 bin/moby2 
 lib/python2.7/site-packages/moby2-0.1-py2.7.egg-info 
 lib/python2.7/site-packages/moby2
+lib/python2.7/site-packages/pyfits
+lib/python2.7/site-packages/pyfits-3.4-py2.7-linux-x86_64.egg-info
 ```
 #### (Make sure to copy to the same places in your own driectory )
 In your /.bashrc, comment:
