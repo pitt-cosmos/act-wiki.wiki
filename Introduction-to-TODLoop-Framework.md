@@ -1,4 +1,4 @@
-EventLoop framework is developed to facilitate the analysis of transient events in a large number of TODs. It acts as a pipeline of different algorithmic routines. Each EventLoop pipeline has a shared data store that can be read / write by any routine.  Here are some descriptions of the major components in the framework.  
+TODLoop framework is developed to facilitate the analysis of transient events in a large number of TODs. It acts as a pipeline of different algorithmic routines. Each TODLoop pipeline has a shared data store that can be read / write by any routine. Here are some descriptions of the major components in the framework.  
 
 ## Routine
 A routine is a reusable unit of an algorithm that does some work on a shared data. Consider an example of studying cosmic ray like events, one is interested in events that affect maximally 10 pixels and lasting up to 50 sampling points. In terms of routines, there are three routines:
@@ -6,9 +6,9 @@ A routine is a reusable unit of an algorithm that does some work on a shared dat
 - A routine that filter events by the duration
 - A routine to save the filtered data for further analysis. 
 
-For example, to implement the first filter, declare a class that inherits the `Routine` class. This will ensure that it has the necessary methods needed for `EventLoop` to work. 
+For example, to implement the first filter, declare a class that inherits the `Routine` class. This will ensure that it has the necessary methods needed for `TODLoop` to work. 
 ```python
-from eventloop.base import Routine
+from todloop.base import Routine
 class PixelFilter(Routine):
     def __init__(self):
         Routine.__init__(self)
@@ -28,11 +28,11 @@ class PixelFilter(Routine):
     def finalize(self):
         """ Scripts that you want to run after processing all data files
 ```
-Each of these methods bind to the pipeline in a specific time. Under `execute` function, add the following lines
+Each of these methods binds to the pipeline in a specific time. Under `execute` function, add the following lines
 ```python
 cosig = self.get_context().get_store().get("data")
 ```
-The first `self.get_context()` is a method of a routine to gain an access to the pipeline (`EventLoop`). This is particularly important since the pipeline has a shared data store. `self.get_context().get_store()` retrieves this shared data store. Since it can be accessed by all routines. it is a way to pass processed data down the pipeline, like a factory. `get("data")` simply retrieve the data stored under a key named `data`, which by convention stores the coincident signals. This line, seemingly complicated, retrieves the concident signals associated with the particular TOD that's being looked at. 
+The first `self.get_context()` is a method of a routine to gain an access to the pipeline (`TODLoop`). This is particularly important since the pipeline has a shared data store. `self.get_context().get_store()` retrieves this shared data store. Since it can be accessed by all routines. it is a way to pass processed data down the pipeline, like a factory. `get("data")` simply retrieve the data stored under a key named `data`, which by convention stores the coincident signals. This line, seemingly complicated, retrieves the coincident signals associated with the particular TOD that's being looked at. 
 
 ***
 **Update on May 2:** There is now a short-cut to retrieve the shared data store which is equivalent
@@ -71,7 +71,7 @@ def execute(self):
     # Update the data in the data store after modification
     self.get_context().get_store().set("data", cosig_filtered)
 ```
-Now we successfully implemented a routine that takes the data from the shared data store, applies some filtering to it and saves it back to the shared data store. This modified data can be read and modified by other routines down the pipeline. This is the gist of the EventLoop framework. The final codes looks like
+Now we successfully implemented a routine that takes the data from the shared data store, applies some filtering to it and saves it back to the shared data store. This modified data can be read and modified by other routines down the pipeline. This is the gist of the TODLoop framework. The final codes looks like
 ```python
 class PixelFilter(Routine):
     def __init__(self):
@@ -87,20 +87,20 @@ class PixelFilter(Routine):
 ```
 We will see how to add this to a pipeline in the next section.
 
-## EventLoop
-`EventLoop` is a pipeline of routines that loop over coinsident events. To start with
+## TODLoop
+`TODLoop` is a pipeline of routines that loop over coincident events. To start with
 ```python
-from eventloop.base import EventLoop
+from todloop.base import TODLoop
 
 # Create an event loop
-loop = EventLoop()
+loop = TODLoop()
 ```
 This creates an event loop, and we need to specify the list of datasets that it should loop through. Use the built-in method `add_tod_list`,
 ```python
-from eventloop.base import EventLoop, SampleHandler
+from todloop.base import TODLoop, SampleHandler
 
 # Create an event loop
-loop = EventLoop()
+loop = TODLoop()
 
 # Add the list of underlying TODs to loop through
 loop.add_tod_list("data/s16_pa3_list.txt")
@@ -108,7 +108,7 @@ loop.add_tod_list("data/s16_pa3_list.txt")
 What this is doing is to give you access to the list of TODs, but the data is not loaded yet. This is to provide flexibility to handle all kinds of analysis. For this case, we want to study a preprocessed dataset containing all coincident signals located at `outputs/coincident_signals/`. To do that we will use a built-in routine called `DataLoader`
 
 ```python
-from eventloop.base import DataLoader
+from todloop.base import DataLoader
 
 loop.add_routine(DataLoader(input_dir="outputs/coincident_signals/"))
 ```
@@ -116,7 +116,7 @@ This routine by default will load the data stored in the folder specified one by
 ```python
 loop.add_routine(PixelFilter())
 ```
-and `EventLoop` runs by index, meaning that you need to specify an index range for your input data that the event loop should run over. 
+and `TODLoop` runs by index, meaning that you need to specify an index range for your input data that the event loop should run over. 
 ```python
 start = 0
 end = 10
@@ -124,10 +124,10 @@ loop.run(start, end)
 ```
 This will run the first 10 datasets in the folder specified. The final codes look like
 ```python
-from eventloop.base import EventLoop, DataLoader
+from todloop.base import TODLoop, DataLoader
 
 # Create an event loop
-loop = EventLoop()
+loop = TODLoop()
 
 # Add the list of underlying TODs to loop through
 loop.add_tod_list("data/s16_pa3_list.txt")
@@ -146,7 +146,7 @@ loop.run(start, end)
 This can be used for testing purpose, but in production, we often want to run the pipeline over say ~10,000 TODs. Next, I will show you how to run over a large number of datasets by submitting jobs to the computing grid.
 
 ## Slurm
-Slurm is the underlying layer that distributes the job to multiple nodes. It has its own syntax and requirements, and one can always google around to learn how to use it. Here I will only show you how to use Slurm with the EventLoop framework. In our framework, there is a built-in support to Slurm. To make a script runnable by slurm, simply modify `start` and `end` to be parameters parsed in command line. Without slurm,
+Slurm is the underlying layer that distributes the job to multiple nodes. It has its own syntax and requirements, and one can always google around to learn how to use it. Here I will only show you how to use Slurm with the TODLoop framework. In our framework, there is a built-in support to Slurm. To make a script runnable by slurm, simply modify `start` and `end` to be parameters parsed in the command line. Without Slurm,
 ```python
 # Without slurm
 start = 0
@@ -179,4 +179,4 @@ For example to submit a script called `compile_cuts.py` to the grid to run over 
 ```
 python slurm_submit.py --script="compile_cuts.py" --name="compile_cuts" --nworker=100 --start=0 --end=10000
 ```
-This will split the job to 100 workers each working on 100 TODs, which is much more managable now. 
+This will split the job to 100 workers each working on 100 TODs, which is much more manageable now. 
