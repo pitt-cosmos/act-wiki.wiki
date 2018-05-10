@@ -88,14 +88,14 @@ class PixelFilter(Routine):
 We will see how to add this to a pipeline in the next section.
 
 ## TODLoop
-`TODLoop` is a pipeline of routines that loop over coincident events. To start with
+`TODLoop` is a pipeline of routines that loop over tods. To start with
 ```python
 from todloop.base import TODLoop
 
 # Create an event loop
 loop = TODLoop()
 ```
-This creates an event loop, and we need to specify the list of datasets that it should loop through. Use the built-in method `add_tod_list`,
+This creates a tod loop, and we need to specify the list of tods that it should loop through. Use the built-in method `add_tod_list`,
 ```python
 from todloop.base import TODLoop, SampleHandler
 
@@ -110,7 +110,7 @@ What this is doing is to give you access to the list of TODs, but the data is no
 ```python
 from todloop.base import DataLoader
 
-loop.add_routine(DataLoader(input_dir="outputs/coincident_signals/"))
+loop.add_routine(DataLoader(input_dir="outputs/coincident_signals/"), output_key="data")
 ```
 This routine by default will load the data stored in the folder specified one by one and store the loaded data in the shared data store under a key called `data`. The routines after it should be able to access the loaded data under this key `data`. To add the `PixelFilter` routine that we wrote just now, simply write
 ```python
