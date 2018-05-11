@@ -42,7 +42,7 @@ lib/python2.7/site-packages/pyfits
 lib/python2.7/site-packages/pyfits-3.4-py2.7-linux-x86_64.egg-info
 ```
 
-##### Use cp -r to copy the pyfits files 
+##### Use cp -r to copy folders
 #### (Make sure to copy all files to the same places in your own directory )
 In your /.bashrc, comment:
 ```
