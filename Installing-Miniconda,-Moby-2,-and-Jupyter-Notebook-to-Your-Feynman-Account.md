@@ -14,7 +14,7 @@ Hit: ```
 Go through License Agreement and accept license terms 
 Specify your file location as:
 ```
- /mnt/act7/users/<your_username>/miniconda2
+ /mnt/act3/users/<your_username>/miniconda2
 ```
 Let the installer run and type: `yes`
 
@@ -32,7 +32,7 @@ jupyter notebook
 ## Next, we will install moby2 to your individual Feynman account. 
 Copy the following 3 files from Yilun’s anaconda at: 
 ```python
-cd /mnt/act7/users/yilun/anaconda2 
+cd /mnt/act3/users/yilun/anaconda2 
 ```
 ```
 bin/moby2 
